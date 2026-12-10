@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+client/dist
+server/data
+server/uploads
+server/tests
+tests
+.git
+.github
+.run
+*.log
+*.py
+backups
+diag

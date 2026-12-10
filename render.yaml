@@ -1,0 +1,37 @@
+# Render Blueprint — one web service, Docker build, SQLite on a persistent disk.
+#
+# How to use (5 minutes, needs your Render account):
+#   1. Push this repository to GitHub.
+#   2. dashboard.render.com → New + → Blueprint → pick the repo → Apply.
+#   3. Render builds the Dockerfile, generates JWT_SECRET, mounts a 1 GB disk at /data,
+#      and gives you https://<service-name>.onrender.com
+#
+# Cost: the disk requires paid compute. Starter (~$7/month) + 1 GB disk (~$0.25/month)
+#       ≈ $7.25/month. Free web services cannot attach a disk, and their filesystem is
+#       wiped on every deploy/restart/spin-down, which would delete your SQLite database.
+#       For a zero-cost, durable alternative see DEPLOY.md (Oracle Cloud Always Free VM).
+services:
+  - type: web
+    name: skyroot-engineering-academy
+    runtime: docker
+    plan: starter                     # required for a persistent disk (free tier has none)
+    region: singapore                 # closest Render region to India; change if you prefer
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health      # returns 200 only when SQLite is readable too
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080                   # the Dockerfile exposes 8080; Render routes to it
+      - key: DATA_DIR
+        value: /data                  # must match the disk mount path below
+      - key: JWT_SECRET
+        generateValue: true           # Render generates a 64-char secret; the server refuses to boot without one
+      # Optional: only needed if you call the API from a different origin than the web service.
+      # - key: ALLOWED_ORIGINS
+      #   value: https://your-custom-domain.com
+    disk:
+      name: academy-data
+      mountPath: /data
+      sizeGB: 1

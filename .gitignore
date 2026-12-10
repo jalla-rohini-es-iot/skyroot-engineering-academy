@@ -1,0 +1,16 @@
+node_modules/
+**/node_modules/
+client/dist/
+server/data/
+server/uploads/
+.run/
+LIVE_URL.txt
+.env
+.env.local
+.env.production
+*.log
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+__pycache__/
