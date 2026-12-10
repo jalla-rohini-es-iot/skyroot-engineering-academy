@@ -9,6 +9,9 @@
     "start": "node server/index.js",
     "dev:server": "node server/index.js",
     "dev:client": "npm --prefix client run dev",
+    "test": "npm --prefix server test",
+    "test:unit": "npm --prefix server run test:unit",
+    "test:api": "npm --prefix server run test:api",
     "postinstall": "npm --prefix server install --omit=optional"
   },
   "engines": {

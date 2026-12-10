@@ -1,5 +1,26 @@
 # Pushing this project to your GitHub repository
 
+> ## ⚡ Current state (after the repair — read this first)
+>
+> Your repository exists but is **incomplete** (Bolt's import committed only 18 files). The repair is done
+> locally: the full 87-file project is committed on top of **your** existing history, and the push is a
+> clean **fast-forward** of 4 commits — nothing is overwritten, your `update from bolt agent` commit stays.
+>
+> **Fastest path (2 minutes):**
+>
+> 1. Unzip `skyroot-engineering-academy.zip`.
+> 2. Open the folder in **GitHub Desktop** → *Add local repository* → **Push origin**.
+>
+> **Or from a terminal:**
+>
+> ```bash
+> cd skyroot-engineering-academy
+> git push origin main      # username: jalla-rohini-es-iot · password: your fine-grained token
+> ```
+>
+> No `--force`, no `-f`, ever: if Git ever asks you to force-push, stop and tell me instead.
+> Afterwards, check that the repo shows **87 files** and that `client/` and `server/` are visible.
+
 **Target repository:** <https://github.com/jalla-rohini-es-iot/skyroot-engineering-academy>
 
 The local Git repository is **ready and committed** (one clean commit, branch `main`, 84 files,
